@@ -1,5 +1,11 @@
 name: Build and Deploy Hugo Site
 
+# Construit le site Hugo et l'envoie en FTPS sur l'hébergement Nuxit (editadapt.net).
+# Secrets requis (Settings > Secrets and variables > Actions) :
+#   FTP_HOST      serveur FTP Nuxit
+#   FTP_USER      identifiant FTP
+#   FTP_PASSWORD  mot de passe FTP
+
 on:
   push:
     branches: [main]
@@ -7,18 +13,17 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: deploy-editadapt
   cancel-in-progress: false
 
 env:
   HUGO_VERSION: 0.92.1
+  REMOTE_DIR: www/
 
 jobs:
-  build:
+  build-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,16 +47,34 @@ jobs:
         env:
           HUGO_ENV: production
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
+      - name: Check build
+        run: |
+          test -f _site/index.html
+          test -f _site/fr/index.html
+          test -f _site/en/index.html
+          test -f _site/.htaccess
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Deploy to Nuxit (FTPS)
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::Secrets FTP_HOST, FTP_USER et FTP_PASSWORD requis."
+            exit 1
+          fi
+          lftp --env-password -u "$FTP_USER" "$FTP_HOST" <<EOF
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set net:max-retries 3
+          set net:timeout 30
+          mirror --reverse --delete --verbose --parallel=4 \
+            --exclude-glob .well-known/ \
+            _site/ ${REMOTE_DIR}
+          bye
+          EOF

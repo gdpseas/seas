@@ -208,20 +208,28 @@ Au delà des obligations légales en cours de formalisation, nous proposons des 
       <span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
     </button>
     <div class="dropdown order-md-2">
-      <button class="btn btn-doks-light dropdown-toggle" id="doks-languages" data-bs-toggle="dropdown" aria-expanded="false" data-bs-display="static">
+      <button class="btn btn-doks-light dropdown-toggle" id="doks-languages" data-bs-toggle="dropdown" aria-expanded="false" data-bs-display="static" aria-label="Changer de langue">
         FR
         <span class="dropdown-caret"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
       </button>
       <ul class="dropdown-menu dropdown-menu-end shadow rounded border-0" aria-labelledby="doks-languages">
 
-        <li><a class="dropdown-item current" aria-current="true" href="/fr/docs/ednac/">Français</a></li>
+        <li><a class="dropdown-item current" aria-current="true" href="/fr/docs/ednac/" data-lang="fr">Français</a></li>
 
         <li><hr class="dropdown-divider"></li>
 
       
-          <li><a class="dropdown-item" rel="alternate" href="/en/docs/ednac/" hreflang="en" lang="en">English</a></li>
+          <li><a class="dropdown-item" rel="alternate" href="/en/docs/ednac/" hreflang="en" lang="en" data-lang="en">English</a></li>
         
       </ul>
+      <script>
+        
+        document.querySelectorAll('#doks-languages + .dropdown-menu [data-lang]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            try { localStorage.setItem('lang', el.getAttribute('data-lang')); } catch (e) {}
+          });
+        });
+      </script>
     </div>
     </nav>
 </header>
