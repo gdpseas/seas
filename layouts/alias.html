@@ -1,0 +1,40 @@
+{{- /* Page racine "/" : Hugo y génère une redirection vers la langue par défaut
+     (alias de la page d'accueil /fr/). On la remplace par une détection de langue.
+     Les autres alias gardent la redirection standard. */ -}}
+{{- if strings.HasSuffix .Permalink "/fr/" -}}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>séas / éditadapt</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="alternate" hreflang="fr" href="https://seas.editadapt.net/fr/">
+  <link rel="alternate" hreflang="en" href="https://seas.editadapt.net/en/">
+  <link rel="alternate" hreflang="x-default" href="https://seas.editadapt.net/fr/">
+  <script>
+    // Choix de la langue : 1) choix mémorisé via le sélecteur, 2) langue du navigateur, 3) français.
+    (function () {
+      var supported = ['fr', 'en'];
+      var lang = null;
+      try { lang = localStorage.getItem('lang'); } catch (e) {}
+      if (supported.indexOf(lang) === -1) {
+        lang = 'fr';
+        var prefs = navigator.languages || [navigator.language || navigator.userLanguage || 'fr'];
+        for (var i = 0; i < prefs.length; i++) {
+          var code = String(prefs[i]).toLowerCase().slice(0, 2);
+          if (supported.indexOf(code) !== -1) { lang = code; break; }
+        }
+      }
+      window.location.replace('/' + lang + '/' + window.location.search + window.location.hash);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/fr/"></noscript>
+</head>
+<body>
+  <p><a href="/fr/" hreflang="fr">Français</a> · <a href="/en/" hreflang="en">English</a></p>
+</body>
+</html>
+{{- else -}}
+<!doctype html><html lang="{{ site.LanguageCode }}"><head><title>{{ .Permalink }}</title><link rel="canonical" href="{{ .Permalink }}"><meta name="robots" content="noindex"><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={{ .Permalink }}"></head></html>
+{{- end -}}

@@ -1,5 +1,6 @@
 [fr]
   languageName = "Français"
+  languageCode = "fr-FR"
   contentDir = "content/fr"
   weight = 5
   [fr.params]
@@ -10,10 +11,14 @@
 
 [en]
   languageName = "English"
+  languageCode = "en"
   contentDir = "content/en"
   weight = 10
   [en.params]
     languageISO = "EN"
+    titleAddition = "Services for adapted and inclusive publishing"
+    description = "Information & Publishing Systems"
+    titleHome = "séas / éditadapt"
 
 [de]
   languageName = "German"

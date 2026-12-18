@@ -76,24 +76,24 @@
 
     {{ if eq .Site.Params.options.multilingualMode true -}}
     <div class="dropdown order-md-2">
-      <button class="btn btn-doks-light dropdown-toggle" id="doks-languages" data-bs-toggle="dropdown" aria-expanded="false" data-bs-display="static">
+      <button class="btn btn-doks-light dropdown-toggle" id="doks-languages" data-bs-toggle="dropdown" aria-expanded="false" data-bs-display="static" aria-label="{{ if eq .Site.Language.Lang "fr" }}Changer de langue{{ else }}Change language{{ end }}">
         {{ .Site.Params.languageISO }}
         <span class="dropdown-caret"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
       </button>
       <ul class="dropdown-menu dropdown-menu-end shadow rounded border-0" aria-labelledby="doks-languages">
 
-        <li><a class="dropdown-item current" aria-current="true" href="{{ .RelPermalink }}">{{ .Site.Language.LanguageName }}</a></li>
+        <li><a class="dropdown-item current" aria-current="true" href="{{ .RelPermalink }}" data-lang="{{ .Site.Language.Lang }}">{{ .Site.Language.LanguageName }}</a></li>
 
         <li><hr class="dropdown-divider"></li>
 
       {{ if .IsTranslated -}}
         {{ range .Translations }}
-          <li><a class="dropdown-item" rel="alternate" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Language.LanguageName }}</a></li>
+          <li><a class="dropdown-item" rel="alternate" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}" data-lang="{{ .Lang }}">{{ .Language.LanguageName }}</a></li>
         {{ end -}}
       {{ else -}}
         {{ range .Site.Languages -}}
           {{ if ne $.Site.Language.Lang .Lang }}
-            <li><a class="dropdown-item" rel="alternate" href="{{ .Lang | relLangURL }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .LanguageName }}</a></li>
+            <li><a class="dropdown-item" rel="alternate" href="{{ printf "/%s/" .Lang | relURL }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}" data-lang="{{ .Lang }}">{{ .LanguageName }}</a></li>
           {{ end -}}
         {{ end -}}
       {{ end -}}
@@ -102,6 +102,14 @@
         <li><a class="dropdown-item" href="/docs/contributing/how-to-contribute/">Help Translate</a></li>
         -->
       </ul>
+      <script>
+        // Mémorise la langue choisie : la page racine (/) l'utilisera en priorité.
+        document.querySelectorAll('#doks-languages + .dropdown-menu [data-lang]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            try { localStorage.setItem('lang', el.getAttribute('data-lang')); } catch (e) {}
+          });
+        });
+      </script>
     </div>
     {{ end -}}
   </nav>
@@ -117,7 +125,7 @@
 
     {{ if .Site.Params.options.flexSearch -}}
     <form class="doks-search position-relative flex-grow-1 me-auto">
-      <input id="search" class="form-control is-search" type="search" placeholder="Rechercher" aria-label="Rechercher" autocomplete="off">
+      <input id="search" class="form-control is-search" type="search" placeholder="{{ if eq .Site.Language.Lang "fr" }}Rechercher{{ else }}Search{{ end }}" aria-label="{{ if eq .Site.Language.Lang "fr" }}Rechercher{{ else }}Search{{ end }}" autocomplete="off">
       <div id="suggestions" class="shadow bg-white rounded d-none"></div>
     </form>
     {{ end -}}

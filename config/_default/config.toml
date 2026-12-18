@@ -7,14 +7,15 @@ enableGitInfo = false
 enableRobotsTXT = true
 languageCode = "fr-FR"
 rssLimit = 10
-
-[pagination]
-pagerSize = 7
+# Hugo 0.92 (version du CI) : "paginate" au niveau racine.
+# Ne pas mettre de table [xxx] avant les clés racine ci-dessous :
+# en TOML, toute clé placée après une table lui appartient.
+paginate = 7
 
 # Multilingual
 defaultContentLanguage = "fr"
-disableLanguages = ["de", "nl", "en"]
-defaultContentLanguageInSubdir = false
+disableLanguages = ["de", "nl"]
+defaultContentLanguageInSubdir = true
 
 # add redirects/headers
 [outputs]
