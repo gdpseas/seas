@@ -20,8 +20,9 @@ concurrency:
 
 env:
   HUGO_VERSION: 0.92.1
-  # Chemin de pointage de editadapt.net chez Nuxit
-  REMOTE_DIR: www/net/
+  # Chemin de pointage de editadapt.net chez Nuxit : www/net/
+  # Le compte FTP s'ouvre directement dans www/, d'où le chemin relatif net/.
+  REMOTE_DIR: net/
 
 jobs:
   build-deploy:
