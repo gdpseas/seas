@@ -20,7 +20,8 @@ concurrency:
 
 env:
   HUGO_VERSION: 0.92.1
-  REMOTE_DIR: www/
+  # Chemin de pointage de editadapt.net chez Nuxit
+  REMOTE_DIR: www/net/
 
 jobs:
   build-deploy:
