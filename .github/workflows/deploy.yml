@@ -3,37 +3,55 @@ name: Build and Deploy Hugo Site
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.92.1
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '22'
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm ci --legacy-peer-deps --ignore-scripts
 
-      - name: Install Hugo
-        run: npx hugo-installer --version 0.92.1 --extended --destination node_modules/.bin/hugo
+      - name: Install Hugo (extended)
+        run: |
+          curl -sL -o hugo.tgz https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_Linux-64bit.tar.gz
+          mkdir -p "$HOME/hugo" && tar xzf hugo.tgz -C "$HOME/hugo" hugo
+          echo "$HOME/hugo" >> "$GITHUB_PATH"
 
       - name: Build site
-        run: npm run build
+        run: hugo --gc --minify --destination _site
+        env:
+          HUGO_ENV: production
 
-      - name: Commit and push changes
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add docs/
-          git diff --quiet && git diff --staged --quiet || git commit -m "Build: update site content
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
 
-Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
-          git push
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

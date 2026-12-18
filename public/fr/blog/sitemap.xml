@@ -6,5 +6,15 @@
       <lastmod>2020-11-04T09:19:42+01:00</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="en"
+                  href="http://localhost:1313/blog/say-hello-to-doks/"
+                  />
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="fr"
+                  href="http://localhost:1313/fr/blog/say-hello-to-doks/"
+                  />
     </url>
     </urlset>

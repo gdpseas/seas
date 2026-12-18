@@ -6,6 +6,16 @@
       <lastmod>2022-04-28T00:00:00+00:00</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="en"
+                  href="http://localhost:1313/docs/qualite/ea_cgvs/"
+                  />
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="fr"
+                  href="http://localhost:1313/fr/docs/qualite/ea_cgvs/"
+                  />
     </url>
     
     <url>
@@ -13,17 +23,47 @@
       <lastmod>2022-04-28T00:00:00+00:00</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="en"
+                  href="http://localhost:1313/docs/qualite/ea_ri/"
+                  />
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="fr"
+                  href="http://localhost:1313/fr/docs/qualite/ea_ri/"
+                  />
     </url>
     
     <url>
       <loc>http://localhost:1313/fr/docs/qualite/qualiopi/</loc>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="en"
+                  href="http://localhost:1313/docs/qualite/qualiopi/"
+                  />
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="fr"
+                  href="http://localhost:1313/fr/docs/qualite/qualiopi/"
+                  />
     </url>
     
     <url>
       <loc>http://localhost:1313/fr/docs/qualite/stagiaires/</loc>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="en"
+                  href="http://localhost:1313/docs/qualite/stagiaires/"
+                  />
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="fr"
+                  href="http://localhost:1313/fr/docs/qualite/stagiaires/"
+                  />
     </url>
     </urlset>

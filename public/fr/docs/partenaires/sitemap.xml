@@ -5,11 +5,31 @@
       <loc>http://localhost:1313/fr/docs/partenaires/crfcb/</loc>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="en"
+                  href="http://localhost:1313/docs/partenaires/crfcb/"
+                  />
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="fr"
+                  href="http://localhost:1313/fr/docs/partenaires/crfcb/"
+                  />
     </url>
     
     <url>
       <loc>http://localhost:1313/fr/docs/partenaires/edinovo/</loc>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="en"
+                  href="http://localhost:1313/docs/partenaires/edinovo/"
+                  />
+      <xhtml:link
+                  rel="alternate"
+                  hreflang="fr"
+                  href="http://localhost:1313/fr/docs/partenaires/edinovo/"
+                  />
     </url>
     </urlset>

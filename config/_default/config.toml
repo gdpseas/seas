@@ -14,7 +14,7 @@ pagerSize = 7
 # Multilingual
 defaultContentLanguage = "fr"
 disableLanguages = ["de", "nl", "en"]
-defaultContentLanguageInSubdir = true
+defaultContentLanguageInSubdir = false
 
 # add redirects/headers
 [outputs]
