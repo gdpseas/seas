@@ -9,7 +9,7 @@
       <xhtml:link
                   rel="alternate"
                   hreflang="en"
-                  href="http://localhost:1313/docs/qualite/"
+                  href="http://localhost:1313/en/docs/qualite/"
                   />
       <xhtml:link
                   rel="alternate"
@@ -26,7 +26,7 @@
       <xhtml:link
                   rel="alternate"
                   hreflang="en"
-                  href="http://localhost:1313/docs/partenaires/"
+                  href="http://localhost:1313/en/docs/partenaires/"
                   />
       <xhtml:link
                   rel="alternate"
@@ -43,7 +43,7 @@
       <xhtml:link
                   rel="alternate"
                   hreflang="en"
-                  href="http://localhost:1313/docs/edada/"
+                  href="http://localhost:1313/en/docs/edada/"
                   />
       <xhtml:link
                   rel="alternate"
@@ -60,7 +60,7 @@
       <xhtml:link
                   rel="alternate"
                   hreflang="en"
-                  href="http://localhost:1313/docs/ednac/"
+                  href="http://localhost:1313/en/docs/ednac/"
                   />
       <xhtml:link
                   rel="alternate"
@@ -77,7 +77,7 @@
       <xhtml:link
                   rel="alternate"
                   hreflang="en"
-                  href="http://localhost:1313/docs/introduction/"
+                  href="http://localhost:1313/en/docs/introduction/"
                   />
       <xhtml:link
                   rel="alternate"
@@ -93,7 +93,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/qualite/ea_cgvs/"
+                    href="http://localhost:1313/en/docs/qualite/ea_cgvs/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -109,7 +109,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/qualite/ea_ri/"
+                    href="http://localhost:1313/en/docs/qualite/ea_ri/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -124,7 +124,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/qualite/qualiopi/"
+                    href="http://localhost:1313/en/docs/qualite/qualiopi/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -139,7 +139,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/qualite/stagiaires/"
+                    href="http://localhost:1313/en/docs/qualite/stagiaires/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -154,7 +154,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/partenaires/crfcb/"
+                    href="http://localhost:1313/en/docs/partenaires/crfcb/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -169,7 +169,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/partenaires/edinovo/"
+                    href="http://localhost:1313/en/docs/partenaires/edinovo/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -185,7 +185,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/edada/ad_1_enjeux/"
+                    href="http://localhost:1313/en/docs/edada/ad_1_enjeux/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -201,7 +201,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/edada/ad_3_structure/"
+                    href="http://localhost:1313/en/docs/edada/ad_3_structure/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -217,7 +217,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/edada/ad_4_epub-scolaire/"
+                    href="http://localhost:1313/en/docs/edada/ad_4_epub-scolaire/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -233,7 +233,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/edada/ad_2_adobe/"
+                    href="http://localhost:1313/en/docs/edada/ad_2_adobe/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -249,7 +249,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/ednac/nac_1_qualebook/"
+                    href="http://localhost:1313/en/docs/ednac/nac_1_qualebook/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -265,7 +265,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/ednac/nac_1_enjeux/"
+                    href="http://localhost:1313/en/docs/ednac/nac_1_enjeux/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -281,7 +281,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/ednac/nac_7_controle/"
+                    href="http://localhost:1313/en/docs/ednac/nac_7_controle/"
                     />
         <xhtml:link
                     rel="alternate"
@@ -297,7 +297,7 @@
         <xhtml:link
                     rel="alternate"
                     hreflang="en"
-                    href="http://localhost:1313/docs/ednac/nac_5_graphiques/"
+                    href="http://localhost:1313/en/docs/ednac/nac_5_graphiques/"
                     />
         <xhtml:link
                     rel="alternate"
