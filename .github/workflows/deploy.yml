@@ -67,10 +67,41 @@ jobs:
             echo "::error::Secrets FTP_HOST, FTP_USER et FTP_PASSWORD requis."
             exit 1
           fi
+
+          # Le serveur FTP Nuxit/webmo n'envoie que son certificat, sans les
+          # intermédiaires Let's Encrypt : on les récupère via l'AIA du
+          # certificat, puis on vérifie la chaîne contre les racines du système.
+          SYS_CA=/etc/ssl/certs/ca-certificates.crt
+          openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$FTP_HOST" </dev/null 2>/dev/null \
+            | openssl x509 > leaf.pem
+          echo "Certificat FTP : $(openssl x509 -in leaf.pem -noout -subject -ext subjectAltName | tr '\n' ' ')"
+          cp leaf.pem cur.pem; : > chain.pem
+          for i in 1 2 3; do
+            openssl verify -CAfile "$SYS_CA" -untrusted chain.pem leaf.pem >/dev/null 2>&1 && break
+            url=$(openssl x509 -in cur.pem -noout -ext authorityInfoAccess 2>/dev/null \
+              | sed -n 's/.*CA Issuers - URI:\(http[^ ]*\).*/\1/p' | head -1)
+            [ -z "$url" ] && break
+            curl -fsSL "$url" -o next.der
+            openssl x509 -inform der -in next.der -out next.pem 2>/dev/null || openssl x509 -in next.der -out next.pem
+            cat next.pem >> chain.pem; cp next.pem cur.pem
+          done
+          if ! openssl verify -CAfile "$SYS_CA" -untrusted chain.pem leaf.pem; then
+            echo "::error::Chaîne de certificats du serveur FTP impossible à vérifier."
+            exit 1
+          fi
+          cat "$SYS_CA" chain.pem > ca-bundle.pem
+          if ! openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$FTP_HOST" \
+                 -verify_hostname "$FTP_HOST" -CAfile ca-bundle.pem </dev/null 2>/dev/null \
+               | grep -q 'Verify return code: 0'; then
+            echo "::error::Le certificat du serveur FTP ne couvre pas '$FTP_HOST'. Utiliser un nom présent dans le certificat (ex. ftp.webmo.fr) pour le secret FTP_HOST."
+            exit 1
+          fi
+
           lftp --env-password -u "$FTP_USER" "$FTP_HOST" <<EOF
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
           set ssl:verify-certificate true
+          set ssl:ca-file $PWD/ca-bundle.pem
           set net:max-retries 3
           set net:timeout 30
           mirror --reverse --delete --verbose --parallel=4 \
